@@ -148,3 +148,7 @@ a focused improvement. All participation follows our
 ## License
 
 This project is available under the [MIT License](LICENSE).
+
+### Validation scope
+
+The validator checks lesson notebooks recursively, excluding hidden and virtual environment directories. `Modules in Python/test.ipynb` is an exploratory scratch notebook with saved outputs and is excluded explicitly. CI also runs the offline guessing exercise tests. Notebook syntax checks do not execute cells.

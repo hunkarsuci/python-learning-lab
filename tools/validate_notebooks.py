@@ -46,7 +46,12 @@ def validate(path: Path) -> list[str]:
 
 
 def main() -> int:
-    notebooks = sorted(ROOT.glob("*.ipynb"))
+    notebooks = sorted(
+        path for path in ROOT.rglob("*.ipynb")
+        if not any(part.startswith(".") or part in {"venv", "env", "__pycache__"}
+                   for part in path.relative_to(ROOT).parts)
+        and path.relative_to(ROOT).as_posix() != "Modules in Python/test.ipynb"
+    )
     if not notebooks:
         print("No notebooks found.")
         return 1
@@ -56,11 +61,11 @@ def main() -> int:
         failures = validate(notebook)
         if failures:
             failed = True
-            print(f"FAIL {notebook.name}")
+            print(f"FAIL {notebook.relative_to(ROOT)}")
             for failure in failures:
                 print(f"  - {failure}")
         else:
-            print(f"PASS {notebook.name}")
+            print(f"PASS {notebook.relative_to(ROOT)}")
     return int(failed)
 
 
