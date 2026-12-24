@@ -19,3 +19,5 @@ jobs:
         run: python -m compileall -q tools
       - name: Test notebook structure and syntax
         run: python tools/validate_notebooks.py
+      - name: Run offline exercise tests
+        run: python -m unittest discover -s Testing -p test_exercise.py
