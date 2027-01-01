@@ -1,15 +1,16 @@
-# Translator Exercise 
+"""Translate the sample text into Japanese (requires internet access)."""
+
+from pathlib import Path
+
 from translate import Translator
 
-translator = Translator(to_lang='ja')
+root = Path(__file__).resolve().parents[1]
+translator = Translator(to_lang="ja")
 
-try: 
-    with open('./test.txt', mode = 'r') as my_file: 
-        text = my_file.read()
-        translation = translator.translate(text)
-        with open('./test-ja.txt', mode='w') as my_file2: 
-            my_file2.write(translation)
-        print(translation)
-
-except FileNotFoundError as err:
-    print('check your file path silly')
+try:
+    text = (root / "test.txt").read_text(encoding="utf-8")
+    translation = translator.translate(text)
+    (root / "test-ja.txt").write_text(translation, encoding="utf-8")
+    print(translation)
+except FileNotFoundError as error:
+    print(f"Check your file path: {error.filename}")

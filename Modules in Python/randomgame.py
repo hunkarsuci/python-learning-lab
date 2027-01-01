@@ -1,27 +1,27 @@
-from random import randint 
-# generate a number 1~10
-answer = randint(1,10)
+"""An interactive number guessing game."""
 
-# input from user?
+from random import randint
 
 
-# check that input is a number 1~10
-while True: 
-    try:
-        print(answer)
-        guess = int(input('guess a number 1~10: '))
-        if 0 < guess < 11:
-            if guess == answer:
-                print('you are a genius!')
-                break
-        else: 
-            print('Hey Bozo, I said 1~10')
-            
-    except ValueError:
-        print('Enter a number')
-        continue # keep looping until we get the right answer
+def main():
+    answer = randint(1, 10)
+    while True:
+        try:
+            guess = int(input("Guess a number between 1 and 10: "))
+        except ValueError:
+            print("Please enter a number.")
+            continue
 
-# check if number is the right guess. Otherwise ask again 
+        if not 1 <= guess <= 10:
+            print("Enter a number between 1 and 10.")
+        elif guess == answer:
+            print("You guessed it!")
+            break
+        elif guess < answer:
+            print("Try a higher number.")
+        else:
+            print("Try a lower number.")
 
 
-
+if __name__ == "__main__":
+    main()

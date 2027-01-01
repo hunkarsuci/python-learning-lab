@@ -1,21 +1,24 @@
-import random 
+"""Practice separating game logic from interactive input."""
 
-def run_guess(guess, answer): 
-        if 0 < guess < 11:
-            if guess == answer: 
-                print('you are a genius!!')
-                return True
-        else:
-            print('hey bozo, I said 1~10')
-            return False
+import random
 
-if __name__ == '__main__':
-    answer = random.randint(1,10)
-    while True: 
-        try: 
-            guess = int(input('guess a number between 1 and 10: '))
-            if (run_guess(guess, answer)):
+
+def run_guess(guess, answer):
+    if not 1 <= guess <= 10:
+        print("Enter a number between 1 and 10.")
+        return False
+    if guess == answer:
+        print("You guessed it!")
+        return True
+    return False
+
+
+if __name__ == "__main__":
+    answer = random.randint(1, 10)
+    while True:
+        try:
+            guess = int(input("Guess a number between 1 and 10: "))
+            if run_guess(guess, answer):
                 break
         except ValueError:
-            print('please enter a number')
-            continue
+            print("Please enter a number.")

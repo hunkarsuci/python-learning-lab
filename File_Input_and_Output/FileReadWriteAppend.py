@@ -1,16 +1,15 @@
-#with open('test.txt', mode = 'w') as my_file: 
- #   text = my_file.write(':)')
-   # print(text)
+"""Read a local text file using a context manager."""
 
-try: 
-    with open('sad.txt', mode = 'r') as my_file: 
-    # text = my_file.write(':(')
+from pathlib import Path
+
+sample = Path(__file__).with_name("sad.txt")
+
+try:
+    with sample.open(encoding="utf-8") as my_file:
         print(my_file.read())
-
-except FileNotFoundError as err:
-    print("File not found error: ")
-    raise err
-
-except IOError as err:
-    print("io error: ")
-    raise err
+except FileNotFoundError:
+    print(f"File not found: {sample}")
+    raise
+except OSError:
+    print(f"Unable to read: {sample}")
+    raise

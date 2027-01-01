@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 from pathlib import Path
 
 
@@ -46,7 +47,18 @@ def validate(path: Path) -> list[str]:
 
 
 def main() -> int:
-    notebooks = sorted(ROOT.glob("*.ipynb"))
+    notebooks = []
+    for directory, subdirs, files in os.walk(ROOT):
+        # Ignore local environments, caches, hidden folders and nested repositories.
+        subdirs[:] = [
+            name for name in subdirs
+            if not name.startswith(".")
+            and name not in {"venv", "env", "__pycache__", "pokedex"}
+        ]
+        notebooks.extend(
+            Path(directory) / name for name in files if name.endswith(".ipynb")
+        )
+    notebooks.sort()
     if not notebooks:
         print("No notebooks found.")
         return 1
@@ -56,11 +68,11 @@ def main() -> int:
         failures = validate(notebook)
         if failures:
             failed = True
-            print(f"FAIL {notebook.name}")
+            print(f"FAIL {notebook.relative_to(ROOT)}")
             for failure in failures:
                 print(f"  - {failure}")
         else:
-            print(f"PASS {notebook.name}")
+            print(f"PASS {notebook.relative_to(ROOT)}")
     return int(failed)
 
 

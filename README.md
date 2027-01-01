@@ -12,138 +12,114 @@
 
 </div>
 
-A growing, hands-on Python learning path built from scratch with Jupyter
-notebooks, practical examples, exercises, and projects from fundamentals to
-advanced Python development.
+A hands-on Python learning repository featuring Jupyter notebooks, short scripts
+and exercises. Start with the fundamentals, then build up to advanced concepts
+and practical development skills.
 
-The lessons favor short, runnable examples that you can change and explore.
-They are intended for learners who know how to open a Jupyter notebook but do
-not need prior Python experience.
+## Start here
 
-## Curriculum
+1. Install Python 3.10 or later.
+2. Clone the repository and create an isolated environment:
 
-| Order | Lesson | Topics | Status |
-| ---: | --- | --- | :---: |
-| 1 | [Python Basics](Python_Basics.ipynb) | Values, operators, strings, collections | Available |
-| 2 | [Python Basics II](Python_Basics_II.ipynb) | Control flow, loops, functions, scope | Available |
-| 3 | [Object-Oriented Programming](Advanced_Python_OOP.ipynb) | Classes, inheritance, polymorphism, MRO | Available |
-| 4 | [Functional Programming](Advanced_Python_FunctionalProgramming.ipynb) | Pure functions, map/filter/reduce, comprehensions | Available |
-| 5 | [Decorators](Advanced_Python_Decorators.ipynb) | Higher-order functions and decorators | Available |
-| 6 | [Error Handling](Advanced_Python_Error_Handling.ipynb) | Exceptions, `try`/`except`, `else`, `finally` | Available |
-| 7 | [Generators](Advanced_Python_Generators.ipynb) | Iterators, `yield`, generator functions, performance | Available |
-| 8 | [Modules and Packages](Modules%20in%20Python/modules.py) | Imports, modules, packages, and reusable functions | Available |
-| 9 | [File Input and Output](File_Input_and_Output/FileOpenClose.py) | Reading/writing files, `open`/`close`, `with`, error handling | Available |
-| 10 | [Regular Expressions](Regular_Expressions.ipynb) | `re` module, search/match/findall, patterns, validation | Available |
-| 11 | [Testing](Testing/main.py) | `unittest`, test cases, assertions, `setUp`/`tearDown` | Available |
+   ```bash
+   git clone https://github.com/hunkarsuci/python-learning-lab.git
+   cd python-learning-lab
+   python -m venv .venv
+   ```
 
-More lessons, exercises, and projects will be added as the learning path grows.
+3. Activate the environment:
 
-## Practice materials
+   | Windows (PowerShell) | macOS / Linux |
+   | --- | --- |
+   | `.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
 
-Alongside the main curriculum, the repository includes small programs for
-debugging, package imports, file translation, and unit-testing practice. The
-root-level image files (`grey.png`, `sharpen.png`, `smooth.png`, and
-`thumbnail.jpg`) are image-processing outputs that can be inspected alongside
-the other examples.
+4. Install dependencies and open JupyterLab:
 
-## Getting started
+   ```bash
+   python -m pip install -r requirements.txt
+   python -m jupyterlab
+   ```
 
-You need Python 3.10 or newer.
+Run the cells in order and experiment with each example. Some lessons intentionally
+ask for keyboard input.
 
-```bash
-git clone https://github.com/hunkarsuci/python-learning-lab.git
-cd python-learning-lab
-python -m venv .venv
-```
+## Learning roadmap
 
-Activate the environment:
+### 1 · Foundations
 
-```text
-Windows (PowerShell): .venv\Scripts\Activate.ps1
-macOS/Linux:          source .venv/bin/activate
-```
+| Lesson | What you will practice |
+| --- | --- |
+| [Python Basics](Python_Basics.ipynb) | Values, operators, strings and collections |
+| [Python Basics II](Python_Basics_II.ipynb) | Control flow, loops, functions and scope |
 
-Then install and launch Jupyter:
+### 2 · Advanced Python
 
-```bash
-python -m pip install -r requirements.txt
-jupyter lab
-```
+| Lesson | What you will practice |
+| --- | --- |
+| [Object-Oriented Programming](Advanced_Python_OOP.ipynb) | Classes, inheritance, polymorphism and MRO |
+| [Functional Programming](Advanced_Python_FunctionalProgramming.ipynb) | Pure functions, map/filter/reduce and comprehensions |
+| [Decorators](Advanced_Python_Decorators.ipynb) | Higher-order functions and decorators |
+| [Error Handling](Advanced_Python_Error_Handling.ipynb) | Exceptions, try/except and cleanup |
+| [Generators](Advanced_Python_Generators.ipynb) | Iterators, yield and memory-efficient iteration |
 
-Open the notebooks in curriculum order. Run cells one at a time and experiment
-with the examples. A few lessons intentionally request keyboard input.
+### 3 · Practical Python
 
-## Repository structure
+| Lesson | What you will practice |
+| --- | --- |
+| [Modules and Packages](Modules%20in%20Python/) | Imports, reusable functions and the standard library |
+| [File Input and Output](File_Input_and_Output/) | File reading, context managers and error handling |
+| [Regular Expressions](Regular_Expressions.ipynb) | Pattern matching and text validation |
+| [Testing](Testing/) | Unit tests, assertions, setup and teardown |
+
+## Practice projects
+
+| Exercise | Run from the repository root |
+| --- | --- |
+| [Number guessing game](Modules%20in%20Python/randomgame.py) | `python "Modules in Python/randomgame.py"` |
+| [File reading](File_Input_and_Output/FileOpenClose.py) | `python File_Input_and_Output/FileOpenClose.py` |
+| [Context managers](File_Input_and_Output/FileReadWriteAppend.py) | `python File_Input_and_Output/FileReadWriteAppend.py` |
+| [Japanese translation](File_Input_and_Output/ExerciseTranslator.py) | `python File_Input_and_Output/ExerciseTranslator.py` |
+| [Standard library notebook](Modules%20in%20Python/test.ipynb) | Open in JupyterLab |
+
+The translation example requires an internet connection and writes its result to
+`test-ja.txt`. The debugging example intentionally pauses in the debugger.
+
+## Repository layout
 
 ```text
 python-learning-lab/
-├── Python_Basics.ipynb
-├── Python_Basics_II.ipynb
-├── Advanced_Python_OOP.ipynb
-├── Advanced_Python_FunctionalProgramming.ipynb
-├── Advanced_Python_Decorators.ipynb
-├── Advanced_Python_Error_Handling.ipynb
-├── Advanced_Python_Generators.ipynb
+├── Python_Basics*.ipynb           # Fundamentals
+├── Advanced_Python_*.ipynb        # Advanced topics
 ├── Regular_Expressions.ipynb
-├── Modules in Python/
-│   ├── modules.py
-│   ├── utility.py
-│   ├── Debugging.py
-│   ├── randomgame.py
-│   ├── test.ipynb
-│   └── shopping/
-│       └── shopping_more/
-│           └── shopping_cart.py
-├── File_Input_and_Output/
-│   ├── FileOpenClose.py
-│   ├── FileReadWriteAppend.py
-│   └── ExerciseTranslator.py
-├── Testing/
-│   ├── main.py
-│   ├── exercise.py
-│   ├── test.py
-│   ├── test2.py
-│   └── test_exercise.py
-├── tools/
-│   └── validate_notebooks.py
-├── grey.png
-├── sharpen.png
-├── smooth.png
-├── thumbnail.jpg
-├── requirements.txt
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-└── LICENSE
+├── Modules in Python/            # Modules and practice scripts
+├── File_Input_and_Output/        # Working with files
+├── Testing/                     # Unit testing examples
+├── tools/                       # Notebook validation
+├── .github/workflows/            # Continuous integration
+└── requirements.txt
 ```
 
-Each lesson is a standalone notebook or Python example, making it easy to study
-the course in order or revisit an individual topic. The folders contain small
-runnable programs that reinforce the notebook concepts.
+Sample text and image-processing outputs are also retained in the repository.
 
-## Repository checks
+## Quality checks
 
-The repository includes a dependency-free notebook validator:
+Run these commands from the repository root:
 
 ```bash
 python tools/validate_notebooks.py
+python -m compileall -q tools Testing File_Input_and_Output "Modules in Python"
+python -m unittest discover -s Testing -p "test*.py" -v
 ```
 
-For the same checks used by GitHub Actions, also compile the validation tool:
-
-```bash
-python -m compileall -q tools
-```
-
-It checks notebook structure, portable Python kernel metadata, accidental saved
-outputs, and Python syntax. GitHub Actions runs the same check for every push
-and pull request.
+GitHub Actions runs these checks on pushes and pull requests using Python 3.10
+and 3.12. Notebook validation checks structure and syntax, not the runtime
+behavior of every example.
 
 ## Contributing
 
-Corrections, clearer explanations, exercises, and new examples are welcome.
-Read [CONTRIBUTING.md](CONTRIBUTING.md), then open an issue or pull request with
-a focused improvement. All participation follows our
-[Code of Conduct](CODE_OF_CONDUCT.md).
+Corrections, clearer explanations, exercises and new examples are welcome.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [PUBLISHING.md](PUBLISHING.md)
+and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
