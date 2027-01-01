@@ -19,7 +19,8 @@ Keep each pull request focused on one lesson or one type of improvement.
 4. Restart the kernel and run it again to catch hidden state.
 5. Clear all cell outputs before committing.
 6. Run `python tools/validate_notebooks.py`.
-7. Describe what changed and how you verified it in the pull request.
+7. Run `python -m unittest discover -s Testing -p "test*.py" -v`.
+8. Describe what changed and how you verified it in the pull request.
 
 Do not commit virtual environments, Jupyter checkpoints, secrets, or
 machine-specific kernel metadata.

@@ -8,6 +8,9 @@ class TestGame(unittest.TestCase):
         result = exercise.run_guess(guess, answer)   # we call the function run_guess from exercise.py with the guess and answer as input
         self.assertTrue(result)
 
+    def test_in_range_incorrect_guess(self):
+        self.assertIs(exercise.run_guess(4, 5), False)
+
     def test_input_wrong_guess(self): 
         result = exercise.run_guess(0, 5)
         self.assertFalse(result)

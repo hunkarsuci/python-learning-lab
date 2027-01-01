@@ -1,11 +1,14 @@
-my_file = open('test.txt')
+"""Demonstrate manual opening, reading, seeking and closing."""
 
-print(my_file.readline()) # read only line by line subsequent calls to readline() will read the next line in the file
-my_file.seek(0)  # Move the cursor back to the beginning of the file    
-print(my_file.read())
+from pathlib import Path
 
-# or 
-my_file.seek(0)
-print(my_file.readlines()) # read all lines in the file and return them as a list of strings
-
-my_file.close() # close the file after reading
+sample = Path(__file__).resolve().parents[1] / "test.txt"
+my_file = open(sample, encoding="utf-8")
+try:
+    print(my_file.readline())  # Read the first line.
+    my_file.seek(0)  # Return to the beginning.
+    print(my_file.read())
+    my_file.seek(0)
+    print(my_file.readlines())
+finally:
+    my_file.close()  # Close even if reading fails.
